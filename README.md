@@ -40,6 +40,10 @@ npm run check
 
 Tests cover opening subtraction, doorway/window geometry, cut boundaries, clipping volume, the 84 m² footprint, numerical integration of section areas, camera distance preservation, and invalid geometry.
 
+Browser checks also covered section presets, camera controls, keyboard slider endpoints, modal dismissal, SVG download and a 390 px layout without horizontal overflow. The exported SVG was parsed as XML. These checks do not imply validation on every device or browser.
+
+`docs/ci-example.yml` contains the automated check workflow. It is not enabled: the GitHub connection used to publish this repository lacks workflow-write permission. The commands above run locally without that permission.
+
 ## Files
 
 | File | Responsibility |
