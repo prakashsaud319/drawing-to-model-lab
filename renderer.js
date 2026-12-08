@@ -1,4 +1,4 @@
-import {SOLIDS,clipAt,project} from './model.js';
+import {MODEL,SOLIDS,clipAt,project} from './model.js';
 const cache=new WeakMap();
 function init(canvas){
   const gl=canvas.getContext('webgl',{alpha:true,antialias:true,preserveDrawingBuffer:false});
@@ -26,12 +26,13 @@ export function drawWebGL(canvas,state){
   if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
   gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   const fit=Math.min(w/800,h/560);gl.viewport((w-800*fit)/2,(h-560*fit)/2,800*fit,560*fit);
-  const scale=state.zoom*38;
-  function point(v,bias=0){const [x,y,d]=project(v,state.yaw,state.pitch);return [x*scale/400,-(y*scale+35)/280,-d/40+bias];}
+  const extent=Math.max(MODEL.width,MODEL.depth,MODEL.height*2,6),scale=state.zoom*456/extent;
+  function point(v,bias=0){const [x,y,d]=project(v,state.yaw,state.pitch);return [x*scale/400,-(y*scale+35)/280,-d/(extent*4)+bias];}
   function vertex(list,v,color,bias=0){list.push(...point(v,bias),...color);}
   const triangles=[],edges=[],grid=[],plane=[];
-  for(let x=-2;x<=14;x++){vertex(grid,[x,-2,-.19],[.17,.25,.3,.65]);vertex(grid,[x,11,-.19],[.17,.25,.3,.65]);}
-  for(let y=-2;y<=11;y++){vertex(grid,[-2,y,-.19],[.17,.25,.3,.65]);vertex(grid,[14,y,-.19],[.17,.25,.3,.65]);}
+  const step=Math.max(1,Math.ceil(extent/20));
+  for(let x=-2;x<=MODEL.width+2;x+=step){vertex(grid,[x,-2,-.19],[.17,.25,.3,.65]);vertex(grid,[x,MODEL.depth+2,-.19],[.17,.25,.3,.65]);}
+  for(let y=-2;y<=MODEL.depth+2;y+=step){vertex(grid,[-2,y,-.19],[.17,.25,.3,.65]);vertex(grid,[MODEL.width+2,y,-.19],[.17,.25,.3,.65]);}
   let solids=state.clip?clipAt(state.cut):SOLIDS;if(!state.roof)solids=solids.filter(b=>b.kind!=='roof');
   const palette={wall:[[.87,.92,.94,1],[.56,.68,.76,1],[.70,.78,.83,1]],floor:[[.29,.4,.46,1],[.19,.3,.37,1],[.24,.35,.42,1]],roof:[[.45,.55,.61,1],[.27,.37,.45,1],[.38,.49,.56,1]]};
   for(const b of solids){
@@ -47,7 +48,7 @@ export function drawWebGL(canvas,state){
   function draw(data,mode){gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.DYNAMIC_DRAW);gl.drawArrays(mode,0,data.length/7);}
   gl.depthMask(true);draw(grid,gl.LINES);draw(triangles,gl.TRIANGLES);draw(edges,gl.LINES);
   if(state.plane){
-    const q=[[0,state.cut,-.2],[12,state.cut,-.2],[12,state.cut,3.8],[0,state.cut,3.8]];
+    const q=[[0,state.cut,-.2],[MODEL.width,state.cut,-.2],[MODEL.width,state.cut,MODEL.height+.6],[0,state.cut,MODEL.height+.6]];
     for(const i of [0,1,2,0,2,3])vertex(plane,q[i],[.36,.92,.83,.15],-.0002);
     gl.depthMask(false);draw(plane,gl.TRIANGLES);gl.depthMask(true);
     const border=[];for(let i=0;i<4;i++){vertex(border,q[i],[.36,.92,.83,.9],-.0004);vertex(border,q[(i+1)%4],[.36,.92,.83,.9],-.0004);}draw(border,gl.LINES);

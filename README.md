@@ -18,10 +18,24 @@ Open **http://127.0.0.1:8021**. Stop with Ctrl+C. Set `PORT` to use a different 
 - Move the section slider from the front façade to the rear wing.
 - Try Windows, Doorway and Rear wing presets to compare intersections.
 - Toggle the roof, cutting plane and cutaway independently.
-- Export a vector SVG sheet containing the plan, current section and front elevation.
+- Preview and export a white-background drawing sheet as PNG (2880 × 1000 pixels) or vector SVG. The Print / Save PDF option opens a printable sheet; use its print button and select Save as PDF. Browser popup settings may need to allow that window.
 - All controls work with a keyboard. Dialogs close with Escape, their close button or a click outside. Reduced-motion preferences are respected.
 
 ## Geometry
+
+### Build from an uploaded plan
+
+1. Expand **Upload drawings** and choose a PNG, JPEG or WebP floor plan (maximum 15 MB / 24 megapixels).
+2. Enter a known distance in metres, and mark its two endpoints on the image.
+3. Choose **Trace outside corners** and click the outside wall boundary in order. Edges snap horizontal/vertical. Leave the last corner aligned with the first so the closing edge is also orthogonal. Do not repeat the first point.
+4. Optionally load an elevation for reference. Read and enter its wall height, plus the desired wall thickness.
+5. Choose **Build traced model**. The viewer, plan, section, dimensions and export switch to the custom geometry. Restore demo returns to the original pavilion without clearing the trace.
+
+This is a **guided massing workflow**, not automatic image-to-BIM conversion. It builds one storey with outside walls and footprint-shaped floor/flat roof slabs. Openings, interior walls, sloping roofs, curved/diagonal boundaries and holes are not inferred. Elevation images are references only. No OCR or AI service is used. Uploads and traces remain in this browser tab and are lost on refresh. PDF/DWG inputs are not currently supported; convert a PDF page to an image first.
+
+The sample `tests/fixtures/rectangular-plan.png` has a 6 m labelled width for trying the workflow. Image click precision affects the result: always compare generated dimensions with the source drawing.
+
+### Demonstration pavilion
 
 The original demonstration pavilion combines a 12 × 6 m main wing and a 4 × 3 m rear wing (84 m² footprint). Walls are 240 mm thick and 3.20 m high. The floor slab is 160 mm; the roof slab is 180 mm.
 
@@ -42,6 +56,8 @@ Tests cover opening subtraction, doorway/window geometry, cut boundaries, clippi
 
 Browser checks also covered section presets, camera controls, keyboard slider endpoints, modal dismissal, SVG download and a 390 px layout without horizontal overflow. The exported SVG was parsed as XML. These checks do not imply validation on every device or browser.
 
+The upload/export update was checked by loading a sample image, calibrating it, tracing four corners, building custom geometry, and downloading both demonstration and custom drawing sheets as PNG. SVG download was verified separately. Geometry tests also cover scale conversion, concave footprint slab areas, reversed outline winding, invalid/self-crossing outlines and switching between models.
+
 `docs/ci-example.yml` contains the automated check workflow. It is not enabled: the GitHub connection used to publish this repository lacks workflow-write permission. The commands above run locally without that permission.
 
 ## Files
@@ -51,6 +67,9 @@ Browser checks also covered section presets, camera controls, keyboard slider en
 | `model.js` | Pure solid geometry, projection and intersections |
 | `drawings.js` | SVG architectural drawing rendering |
 | `renderer.js` | Depth-tested WebGL spatial model |
+| `tracing.js` | Validated orthogonal footprint-to-solid conversion |
+| `upload.js` | Local image upload, calibration and tracing workflow |
+| `export.js` | Printable drawing-sheet preview, PNG and SVG downloads |
 | `app.js` | Controls, camera interaction, dialogs and export |
 | `styles.css` | Responsive dark studio interface |
 | `server.js` | Allowlisted local preview server |
@@ -61,4 +80,4 @@ The browser makes no external requests. No analytics, accounts or uploaded data.
 
 Created for Prakash Saud's architecture and coding practice with AI assistance. This repository documents the implemented behaviour and assumptions instead of claiming completed professional commissions.
 
-Future work: a second vertical cut direction, guided exercises, and a validated model-import format. A more general renderer would be appropriate before adding arbitrary intersecting or curved geometry.
+Future work: doors/windows and interior-wall editing, saved projects, a second vertical cut direction and a validated CAD model-import format. Automatic reconstruction from scanned plans and elevations would require a separate recognition and verification pipeline.

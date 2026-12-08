@@ -4,6 +4,6 @@
   "private": true,
   "type": "module",
   "description": "An interactive architectural section explorer with linked 3D, plan, elevation and section drawings.",
-  "scripts": {"start":"node server.js", "test":"node --test", "check":"node --check app.js && node --check model.js && node --check drawings.js && node --check renderer.js && node --check server.js"},
+  "scripts": {"start":"node server.js", "test":"node --test", "check":"node --check app.js && node --check model.js && node --check drawings.js && node --check renderer.js && node --check export.js && node --check tracing.js && node --check upload.js && node --check server.js"},
   "engines": {"node":">=22"}
 }

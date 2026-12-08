@@ -1,6 +1,6 @@
 import http from 'node:http';
 import {readFile} from 'node:fs/promises';
-const files={'/':'index.html','/index.html':'index.html','/styles.css':'styles.css','/app.js':'app.js','/model.js':'model.js','/drawings.js':'drawings.js','/renderer.js':'renderer.js'};
+const files={'/':'index.html','/index.html':'index.html','/styles.css':'styles.css','/app.js':'app.js','/model.js':'model.js','/drawings.js':'drawings.js','/renderer.js':'renderer.js','/export.js':'export.js','/upload.js':'upload.js','/tracing.js':'tracing.js'};
 const types={html:'text/html',js:'text/javascript',css:'text/css'};
 const port=Number(process.env.PORT||8021);
 http.createServer(async(req,res)=>{
