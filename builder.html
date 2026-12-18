@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d141c">
+<meta name="description" content="Upload ground, first, second and third floor plans plus four elevations, trace the outside corners, and generate a stacked 3D house model.">
+<title>Multi-Floor Builder | Drawing-to-Model Lab</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d141c'/%3E%3Cpath d='M14 45V19h27v26H14zm8-8h26V11' fill='none' stroke='%235eead4' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="builder.css"></head>
+<body>
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">▱</span><span>Drawing-to-Model <b>Lab</b></span></a>
+<div class="header-end"><span class="status"><i></i> MULTI-FLOOR BUILDER</span><a href="index.html">← Section explorer demo</a></div></header>
+<main>
+<div class="intro builder-intro"><div><p class="eyebrow">YOUR DRAWINGS → YOUR HOUSE IN 3D</p>
+<h1>Upload every floor.<br><span>See the whole house.</span></h1>
+<p class="lede">Ground, first, second, third — as many floors as your house has. Upload each plan, click its outside corners, tell us the known width, add the four elevations, then generate.</p></div>
+<div class="intro-note"><span class="index">HOW IT WORKS</span>
+<p>1 · Upload a plan per floor<br>2 · Trace outside corners on the image<br>3 · Known width (m) + floor height<br>4 · Elevations → window counts<br>5 · Generate 3D</p>
+<button id="sample-top" class="text-button">Try the sample house instantly ↗</button></div></div>
+
+<p class="honest-note"><strong>Honest note:</strong> this is a guided trace, not magic auto-BIM. The app does not read your drawing by itself — you click the outside corners and enter the known width and window counts from your elevations, and it stacks accurate extruded floors from that. Uploads stay in this browser tab; nothing is sent anywhere. Convert PDF/DWG pages to PNG/JPG first.</p>
+
+<section class="panel builder-panel" aria-labelledby="floors-heading">
+<div class="panel-head"><div><span class="eyebrow">STEP 1–3 / FLOOR PLANS</span><h2 id="floors-heading">One card per floor</h2></div>
+<button id="add-floor" class="add-button">＋ Add floor</button></div>
+<div id="floors"></div>
+</section>
+
+<section class="panel builder-panel" aria-labelledby="elev-heading">
+<div class="panel-head"><div><span class="eyebrow">STEP 4 / ELEVATIONS</span><h2 id="elev-heading">Front · Back · Left · Right</h2></div><span class="pill">REFERENCE + WINDOWS</span></div>
+<p class="builder-hint">Upload each elevation drawing as reference, then count its windows: how many across (per floor) and how many rows. Those windows are placed on that facade of every floor. A main door is placed at the centre of the ground-floor front.</p>
+<div id="elevations" class="elevation-grid"></div>
+</section>
+
+<section class="panel builder-panel" aria-labelledby="model-heading">
+<div class="panel-head"><div><span class="eyebrow">STEP 5 / GENERATE</span><h2 id="model-heading">Your stacked 3D model</h2></div>
+<div class="generate-actions"><button id="sample" class="add-button">Sample house</button>
+<button id="generate" class="generate-button">Generate 3D model</button></div></div>
+<p id="builder-status" role="status" aria-live="polite"></p>
+<div class="model-stage builder-stage"><canvas id="builder-canvas" role="img" aria-label="Generated multi-floor 3D house model. Drag to orbit, scroll to zoom."></canvas>
+<span class="stage-caption">DRAG TO ORBIT <span>·</span> SCROLL / PINCH TO ZOOM</span></div>
+<div class="builder-toolbar">
+<div id="floor-toggles" class="floor-toggles" aria-label="Floor visibility"></div>
+<div class="view-buttons"><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="reset-view">Reset view</button></div>
+</div>
+<div id="scene-summary" class="scene-summary"></div>
+</section>
+
+<div class="bottom-note"><p><span>DRAWING-TO-MODEL LAB</span> Guided trace massing model — check dimensions against your drawings before relying on it.</p>
+<a class="text-button" href="index.html">Open the section explorer demo ↗</a></div>
+</main>
+<footer><span>DRAWING-TO-MODEL LAB</span><span>Multi-floor builder · uploads never leave your browser</span><span>Prakash Saud / 2026</span></footer>
+<script type="module" src="builder.js"></script>
+</body></html>

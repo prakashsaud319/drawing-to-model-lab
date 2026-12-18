@@ -12,6 +12,18 @@ npm start
 
 Open **http://127.0.0.1:8021**. Stop with Ctrl+C. Set `PORT` to use a different port. The preview server binds only to your own machine.
 
+## Multi-floor builder (new)
+
+Open **builder.html** (linked prominently from the home page) to turn your own house drawings into a stacked 3D model:
+
+1. One card per floor — Ground, First, Second, Third, and **Add floor** for more (remove floors you don't need). Upload that floor's plan image (PNG/JPG/WebP; convert PDF/DWG pages to an image first).
+2. Click the plan's **outside corners in order** to trace the footprint (Undo / Clear / Use rectangle helpers included).
+3. Enter the **known overall width in metres** (leftmost to rightmost traced corner) to calibrate scale, and the **floor height**.
+4. Upload the four **elevations — Front, Back, Left, Right** — as reference, and enter each one's window count across (per floor) and rows. Those windows are placed on that facade of every floor; a main door is placed at the centre of the ground-floor front.
+5. **Generate 3D model** stacks the extruded floors with slabs, walls, windows/door and roof. Drag to orbit, scroll/pinch to zoom, toggle individual floors on/off. **Sample house** loads a 3-storey example instantly so you can see the result before uploading anything.
+
+This is a **guided trace**, not magic auto-BIM: the app does not read or recognise your drawings by itself — no OCR/AI. You supply the corners, known width, heights and window counts; it builds an accurate massing model from those. Interior walls, stairs, sloping roofs and exact opening positions from elevations are not inferred. Floors are aligned by their traced min corner, so trace each plan in the same orientation. Uploads stay in the browser tab and are lost on refresh.
+
 ## Explore
 
 - Drag the model to orbit; scroll or use buttons to zoom.
@@ -69,6 +81,8 @@ The upload/export update was checked by loading a sample image, calibrating it, 
 | `renderer.js` | Depth-tested WebGL spatial model |
 | `tracing.js` | Validated orthogonal footprint-to-solid conversion |
 | `upload.js` | Local image upload, calibration and tracing workflow |
+| `builder.html` / `builder.js` / `builder.css` | Multi-floor builder page: per-floor plan upload + trace, four elevations, stacked 3D canvas |
+| `builder-core.js` | Pure multi-floor geometry: calibration, stacking, facade window/door placement (tested in `builder.test.js`) |
 | `export.js` | Printable drawing-sheet preview, PNG and SVG downloads |
 | `app.js` | Controls, camera interaction, dialogs and export |
 | `styles.css` | Responsive dark studio interface |
